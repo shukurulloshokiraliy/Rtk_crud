@@ -1,25 +1,28 @@
 import { Container, Flex, Button, Text, Paper, Group, Avatar, Menu, UnstyledButton, rem } from '@mantine/core';
 import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { login, logout } from '../../store/authSlice';
 import { IconChevronDown, IconLogout, IconSettings, IconUser } from '@tabler/icons-react';
 
 const Header = () => {
-  const [isAuth, setIsAuth] = React.useState(false);
-  const [user, setUser] = React.useState(null);
-  const [activeLink, setActiveLink] = React.useState('home');
+  const dispatch = useDispatch();
+  const { isAuth, user } = useSelector(state => state.auth);
 
   function handleLogin() {
-    setIsAuth(true);
-    setUser({
-      id: 1,
-      name: "shukurullo",
-      age: 16,
-      address: "Tashkent"
-    });
+    dispatch(login({
+      isAuth: true,
+      user: {
+        id: 1,
+        name: "shukurullo",
+        age: 16,
+        address: "Tashkent"
+      }
+    }));
   }
   
   function handleLogout() {
-    setIsAuth(false);
-    setUser(null);
+    dispatch(logout());
   }
 
   return (
@@ -32,7 +35,6 @@ const Header = () => {
             fw={700} 
             variant="gradient"
             gradient={{ from: 'blue', to: 'cyan', deg: 45 }}
-            style={{ cursor: 'pointer' }}
           >
             LOGO
           </Text>
@@ -40,34 +42,30 @@ const Header = () => {
           {/* Navigation & Auth */}
           <Group gap="xl">
             <Group gap="lg">
-              <Text
-                component="a"
-                onClick={() => setActiveLink('home')}
-                style={{
+              <NavLink 
+                to="/" 
+                style={({ isActive }) => ({
                   textDecoration: 'none',
-                  color: activeLink === 'home' ? '#228be6' : '#495057',
-                  fontWeight: activeLink === 'home' ? 600 : 500,
+                  color: isActive ? '#228be6' : '#495057',
+                  fontWeight: isActive ? 600 : 500,
                   fontSize: '15px',
-                  cursor: 'pointer',
                   transition: 'color 0.2s'
-                }}
+                })}
               >
                 Home
-              </Text>
-              <Text
-                component="a"
-                onClick={() => setActiveLink('about')}
-                style={{
+              </NavLink>
+              <NavLink 
+                to="/about"
+                style={({ isActive }) => ({
                   textDecoration: 'none',
-                  color: activeLink === 'about' ? '#228be6' : '#495057',
-                  fontWeight: activeLink === 'about' ? 600 : 500,
+                  color: isActive ? '#228be6' : '#495057',
+                  fontWeight: isActive ? 600 : 500,
                   fontSize: '15px',
-                  cursor: 'pointer',
                   transition: 'color 0.2s'
-                }}
+                })}
               >
                 About
-              </Text>
+              </NavLink>
             </Group>
 
             {isAuth ? (
